@@ -184,5 +184,13 @@ target_compile_definitions(dive_native PRIVATE
   HAVE_STRUCT_TM_TM_GMTOFF
 )
 
+# libdivecomputer writes __FILE__ in every log line: map the absolute
+# paths of the build machine to relative ones (src/..., bridge/...), so
+# no local path ends up in the logs or in the library.
+target_compile_options(dive_native PRIVATE
+  "-ffile-prefix-map=${DC_SRC_DIR}/="
+  "-ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}/="
+)
+
 find_library(log-lib log)
 target_link_libraries(dive_native ${log-lib})
